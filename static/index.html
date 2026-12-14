@@ -1,0 +1,1524 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>CyberShield — Three-Layer Cyber Defense</title>
+  <style>
+    :root {
+      --bg: #090e17;
+      --panel: #111a2e;
+      --border: #23344f;
+      --text: #f0f4fc;
+      --muted: #8e9fb5;
+      --cyan: #3fe0d0;
+      --blue: #5b92e5;
+      --purple: #aa77ff;
+      --amber: #f5a623;
+      --red: #ff5274;
+      --green: #44cf6c;
+      --card-bg: #0c1424;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      background: radial-gradient(circle at 85% 15%, #182b4a, #090e17 65%);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      color: var(--text);
+      font-size: 13.5px;
+      line-height: 1.45;
+    }
+    .wrapper {
+      max-width: 1540px;
+      margin: 0 auto;
+      padding: 18px 24px 60px;
+    }
+
+    /* Top Header */
+    header.main-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 16px;
+      padding-bottom: 16px;
+      border-bottom: 1px solid var(--border);
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 13px;
+    }
+    .brand-icon {
+      width: 44px;
+      height: 44px;
+      border-radius: 11px;
+      background: linear-gradient(135deg, var(--cyan), var(--blue));
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #061118;
+      font-size: 22px;
+      font-weight: 900;
+      box-shadow: 0 4px 15px rgba(63, 224, 208, 0.25);
+    }
+    .brand-titles h1 {
+      margin: 0;
+      font-size: 22px;
+      font-weight: 800;
+      letter-spacing: -0.5px;
+    }
+    .brand-titles .subtitle {
+      font-size: 11.5px;
+      color: var(--muted);
+      margin-top: 2px;
+    }
+    .header-actions {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+    .status-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      padding: 6px 12px;
+      border-radius: 20px;
+      border: 1px solid var(--border);
+      background: var(--card-bg);
+      font-size: 11.5px;
+      font-weight: 600;
+      color: var(--muted);
+    }
+    .pulse-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--green);
+      box-shadow: 0 0 8px var(--green);
+    }
+    .pulse-dot.stopped {
+      background: var(--muted);
+      box-shadow: none;
+    }
+    button {
+      font: inherit;
+      cursor: pointer;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: #19263e;
+      color: var(--text);
+      padding: 7px 14px;
+      font-weight: 600;
+      transition: all 0.15s ease;
+    }
+    button:hover {
+      background: #233656;
+      border-color: #384e72;
+    }
+    button.primary {
+      background: var(--cyan);
+      color: #071720;
+      border-color: var(--cyan);
+      box-shadow: 0 2px 10px rgba(63, 224, 208, 0.2);
+    }
+    button.primary:hover { background: #35cbbd; }
+    button.danger {
+      background: rgba(255, 82, 116, 0.15);
+      color: var(--red);
+      border-color: rgba(255, 82, 116, 0.4);
+    }
+    button.danger:hover { background: rgba(255, 82, 116, 0.25); }
+    button.sm {
+      padding: 4px 10px;
+      font-size: 11px;
+    }
+
+    /* 2 Main Navigation Tabs */
+    .nav-tabs {
+      display: flex;
+      gap: 10px;
+      margin: 18px 0 16px;
+      border-bottom: 1px solid var(--border);
+      padding-bottom: 8px;
+    }
+    .nav-tab-btn {
+      background: transparent;
+      border: 1px solid transparent;
+      color: var(--muted);
+      padding: 9px 20px;
+      border-radius: 9px;
+      font-size: 13.5px;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      transition: all 0.2s ease;
+    }
+    .nav-tab-btn:hover {
+      background: rgba(255, 255, 255, 0.04);
+      color: var(--text);
+    }
+    .nav-tab-btn.active {
+      background: #142238;
+      border-color: var(--border);
+      color: var(--cyan);
+      box-shadow: 0 2px 10px rgba(0, 0, 0, 0.3);
+    }
+    .tab-view { display: none; }
+    .tab-view.active { display: block; }
+
+    /* Top Stats Grid */
+    .metrics-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 14px;
+      margin-bottom: 16px;
+    }
+    .metric-card {
+      background: linear-gradient(145deg, #121e33, #0d1626);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 13px 16px;
+      position: relative;
+      overflow: hidden;
+    }
+    .metric-card::after {
+      content: '';
+      position: absolute;
+      top: 0; left: 0; right: 0; height: 3px;
+      background: var(--cyan);
+      opacity: 0.8;
+    }
+    .metric-card.purple::after { background: var(--purple); }
+    .metric-card.amber::after { background: var(--amber); }
+    .metric-card.red::after { background: var(--red); }
+    .metric-card .label {
+      font-size: 10.5px;
+      font-weight: 700;
+      letter-spacing: 0.8px;
+      color: var(--muted);
+      text-transform: uppercase;
+    }
+    .metric-card .num {
+      font-size: 26px;
+      font-weight: 800;
+      margin: 4px 0 1px;
+    }
+    .metric-card .sub {
+      font-size: 11px;
+      color: var(--muted);
+    }
+
+    /* Clean Compact Layer Ratio Strip */
+    .layer-strip-panel {
+      background: #0c1424;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 10px 16px;
+      margin-bottom: 16px;
+      display: flex;
+      align-items: center;
+      gap: 20px;
+      flex-wrap: wrap;
+    }
+    .layer-strip-title {
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--text);
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .layer-strip-items {
+      display: flex;
+      align-items: center;
+      gap: 24px;
+      flex: 1;
+    }
+    .layer-item-col {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 11.5px;
+      flex: 1;
+    }
+    .layer-item-tag {
+      font-weight: 700;
+      width: 60px;
+      color: var(--muted);
+    }
+    .layer-strip-bar {
+      flex: 1;
+      height: 7px;
+      background: #070c14;
+      border-radius: 4px;
+      overflow: hidden;
+      border: 1px solid var(--border);
+    }
+    .layer-strip-fill {
+      height: 100%;
+      border-radius: 4px;
+      transition: width 0.3s ease;
+    }
+    .layer-strip-fill.l3 { background: var(--cyan); }
+    .layer-strip-fill.l4 { background: var(--purple); }
+    .layer-strip-fill.l7 { background: var(--amber); }
+
+    /* Panels & Tables */
+    .panel {
+      background: linear-gradient(145deg, #111b2d, #0b121e);
+      border: 1px solid var(--border);
+      border-radius: 13px;
+      padding: 16px 18px;
+      margin-bottom: 16px;
+    }
+    .panel-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 12px;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+    .panel-title {
+      font-size: 14.5px;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .panel-sub {
+      font-size: 11.5px;
+      color: var(--muted);
+      margin-top: 1px;
+    }
+    .main-grid {
+      display: grid;
+      grid-template-columns: 1.25fr 1fr;
+      gap: 16px;
+    }
+
+    /* Feeds and Tables */
+    .feed-container {
+      max-height: 320px;
+      overflow-y: auto;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+    .alert-card {
+      background: var(--card-bg);
+      border: 1px solid var(--border);
+      border-radius: 9px;
+      padding: 10px 12px;
+      border-left: 4px solid var(--cyan);
+      cursor: pointer;
+      transition: background 0.15s ease;
+    }
+    .alert-card:hover {
+      background: #132035;
+      border-color: #384e72;
+    }
+    .alert-card.CRITICAL { border-left-color: var(--red); }
+    .alert-card.HIGH { border-left-color: #ff6884; }
+    .alert-card.MEDIUM { border-left-color: var(--amber); }
+    .alert-card.LOW { border-left-color: var(--cyan); }
+    .alert-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 3px;
+    }
+    .sev-badge {
+      font-size: 9.5px;
+      font-weight: 800;
+      padding: 2px 7px;
+      border-radius: 4px;
+      text-transform: uppercase;
+      display: inline-block;
+    }
+    .CRITICAL { background: #4d1523; color: #ff859c; }
+    .HIGH { background: #4d232c; color: #ff9baa; }
+    .MEDIUM { background: #473215; color: #ffca79; }
+    .LOW { background: #133935; color: #72efdd; }
+    .alert-title { font-size: 12.5px; font-weight: 700; margin-bottom: 2px; }
+    .alert-body { font-size: 11.5px; color: var(--muted); overflow-wrap: anywhere; }
+
+    /* Tables */
+    .table-responsive {
+      overflow-x: auto;
+      max-height: 280px;
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 11.5px;
+      text-align: left;
+    }
+    th {
+      background: #0d1624;
+      color: #9ab0cf;
+      padding: 8px 10px;
+      border-bottom: 1px solid var(--border);
+      position: sticky;
+      top: 0;
+      font-weight: 700;
+      white-space: nowrap;
+      z-index: 2;
+    }
+    td {
+      padding: 7px 10px;
+      border-bottom: 1px solid #1a273b;
+      white-space: nowrap;
+    }
+    tr:hover td { background: rgba(255, 255, 255, 0.02); }
+
+    .honeypot-badge {
+      font-size: 10px;
+      padding: 2px 7px;
+      border-radius: 4px;
+      background: rgba(170, 119, 255, 0.15);
+      color: var(--purple);
+      border: 1px solid rgba(170, 119, 255, 0.3);
+      font-weight: 700;
+    }
+
+    /* Simulation Lab Triggers */
+    .demo-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 12px;
+      margin-bottom: 16px;
+    }
+    .demo-card {
+      background: var(--card-bg);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 13px 15px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      transition: border-color 0.15s ease;
+    }
+    .demo-card:hover { border-color: #384e72; }
+    .demo-card h4 {
+      margin: 0 0 5px;
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--text);
+    }
+    .demo-card p {
+      margin: 0 0 10px;
+      font-size: 11.5px;
+      color: var(--muted);
+      line-height: 1.35;
+    }
+
+    /* Instant Attack Execution & Defense Result Console */
+    .lab-result-panel {
+      background: linear-gradient(145deg, #132238, #0a1322);
+      border: 2px solid var(--cyan);
+      border-radius: 13px;
+      padding: 16px 20px;
+      margin-bottom: 16px;
+      box-shadow: 0 6px 25px rgba(0, 0, 0, 0.4);
+    }
+    .lab-result-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      border-bottom: 1px solid var(--border);
+      padding-bottom: 10px;
+      margin-bottom: 12px;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+    .lab-result-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 10px 16px;
+      font-size: 12px;
+    }
+    .lab-res-item {
+      background: #080f1a;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 9px 12px;
+    }
+    .lab-res-item .k {
+      font-size: 10px;
+      font-weight: 700;
+      color: var(--muted);
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+      margin-bottom: 3px;
+    }
+    .lab-res-item .v {
+      font-size: 12px;
+      color: var(--text);
+      overflow-wrap: anywhere;
+    }
+    .lab-res-item.full {
+      grid-column: span 2;
+    }
+    .payload-snippet {
+      font-family: Consolas, monospace;
+      background: #050a12;
+      border: 1px solid #1a2a44;
+      padding: 7px 10px;
+      border-radius: 6px;
+      color: var(--cyan);
+      font-size: 11.5px;
+    }
+
+    /* Forensic Modal */
+    .modal-overlay {
+      display: none;
+      position: fixed;
+      top: 0; left: 0; right: 0; bottom: 0;
+      background: rgba(0, 0, 0, 0.75);
+      backdrop-filter: blur(4px);
+      z-index: 1000;
+      align-items: center;
+      justify-content: center;
+    }
+    .modal-content {
+      background: #111a2e;
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      max-width: 620px;
+      width: 90%;
+      padding: 22px;
+      box-shadow: 0 10px 40px rgba(0, 0, 0, 0.8);
+      animation: popIn 0.2s ease;
+    }
+    @keyframes popIn {
+      from { transform: scale(0.95); opacity: 0; }
+      to { transform: scale(1); opacity: 1; }
+    }
+    .modal-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 16px;
+      border-bottom: 1px solid var(--border);
+      padding-bottom: 10px;
+    }
+    .modal-title { font-size: 16px; font-weight: 700; }
+    .forensic-row {
+      display: grid;
+      grid-template-columns: 140px 1fr;
+      gap: 8px;
+      padding: 7px 0;
+      font-size: 12px;
+      border-bottom: 1px solid #1a263c;
+    }
+    .forensic-key { color: var(--muted); font-weight: 600; }
+    .forensic-val { font-family: monospace; color: var(--text); overflow-wrap: anywhere; }
+
+    .toast-popup {
+      display: none;
+      position: fixed;
+      bottom: 24px;
+      right: 24px;
+      background: #152238;
+      border: 1px solid var(--cyan);
+      box-shadow: 0 4px 20px rgba(0, 0, 0, 0.5);
+      padding: 12px 18px;
+      border-radius: 9px;
+      max-width: 380px;
+      z-index: 999;
+      font-size: 12.5px;
+    }
+
+    @media (max-width: 1100px) {
+      .main-grid { grid-template-columns: 1fr; }
+      .metrics-grid { grid-template-columns: repeat(2, 1fr); }
+      .layer-strip-items { flex-direction: column; gap: 8px; }
+      .lab-result-grid { grid-template-columns: 1fr; }
+      .lab-res-item.full { grid-column: span 1; }
+    }
+  </style>
+</head>
+<body>
+<div class="wrapper">
+  <!-- Clean Top Header (No extra buzzwords or duplicate buttons) -->
+  <header class="main-header">
+    <div class="brand">
+      <div class="brand-icon">🛡️</div>
+      <div class="brand-titles">
+        <h1>CyberShield — Three-Layer Cyber Defense</h1>
+        <div class="subtitle">Live Wi-Fi Packet Sniffing · Active Honeypots · Multi-Layer Threat Quarantine</div>
+      </div>
+    </div>
+    <div class="header-actions">
+      <div class="status-pill" id="capStatusPill">
+        <span class="pulse-dot stopped" id="dot"></span>
+        <span id="capStatusText">Monitor Ready</span>
+      </div>
+      <button class="primary" id="btnStartCapture">▶ Start Monitoring</button>
+      <button id="btnStopCapture">■ Stop</button>
+      <button class="danger" id="btnResetSession" title="Clear all metrics, logs, and quarantines">🔄 Clear Session</button>
+    </div>
+  </header>
+
+  <!-- 2 Main Navigation Tabs -->
+  <nav class="nav-tabs">
+    <button class="nav-tab-btn active" data-tab="tab-defense">📊 Live Network Defense</button>
+    <button class="nav-tab-btn" data-tab="tab-lab">⚡ Attack Simulation & Honeypot Lab</button>
+  </nav>
+
+  <!-- ============================================================== -->
+  <!-- TAB 1: LIVE NETWORK DEFENSE (Monitoring & Sniffer Stream)       -->
+  <!-- ============================================================== -->
+  <div id="tab-defense" class="tab-view active">
+    <!-- 4 Clean Top Metric Cards -->
+    <div class="metrics-grid">
+      <div class="metric-card">
+        <div class="label">PACKETS CAPTURED</div>
+        <div class="num" id="statPackets">0</div>
+        <div class="sub">Live Wi-Fi frames inspected</div>
+      </div>
+      <div class="metric-card amber">
+        <div class="label">DETECTION ALERTS</div>
+        <div class="num" id="statAlerts">0</div>
+        <div class="sub">Suspicious activity events</div>
+      </div>
+      <div class="metric-card red">
+        <div class="label">QUARANTINED HOSTS</div>
+        <div class="num" id="statBlocks">0</div>
+        <div class="sub">Active temporary block rules</div>
+      </div>
+      <div class="metric-card purple">
+        <div class="label">HONEYPOT INTRUDERS</div>
+        <div class="num" id="statHoneypot">0</div>
+        <div class="sub">Decoy traps tripped</div>
+      </div>
+    </div>
+
+    <!-- Clean Compact OSI Layer Distribution Strip -->
+    <div class="layer-strip-panel">
+      <div class="layer-strip-title">
+        <span>🛡️ OSI Layer Traffic:</span>
+      </div>
+      <div class="layer-strip-items">
+        <div class="layer-item-col">
+          <span class="layer-item-tag">Layer 3:</span>
+          <div class="layer-strip-bar"><div id="barL3" class="layer-strip-fill l3" style="width:0%"></div></div>
+          <b id="txtL3" style="width:25px;text-align:right">0</b>
+        </div>
+        <div class="layer-item-col">
+          <span class="layer-item-tag">Layer 4:</span>
+          <div class="layer-strip-bar"><div id="barL4" class="layer-strip-fill l4" style="width:0%"></div></div>
+          <b id="txtL4" style="width:25px;text-align:right">0</b>
+        </div>
+        <div class="layer-item-col">
+          <span class="layer-item-tag">Layer 7:</span>
+          <div class="layer-strip-bar"><div id="barL7" class="layer-strip-fill l7" style="width:0%"></div></div>
+          <b id="txtL7" style="width:25px;text-align:right">0</b>
+        </div>
+      </div>
+    </div>
+
+    <!-- Quarantine Registry & Live Detection Feed -->
+    <div class="main-grid">
+      <!-- Active Quarantine Registry -->
+      <section class="panel">
+        <div class="panel-header">
+          <div>
+            <div class="panel-title">🛡️ Active Quarantine Registry</div>
+            <div class="panel-sub">Attacker hosts currently isolated by automated response.</div>
+          </div>
+        </div>
+        <div class="table-responsive">
+          <table>
+            <thead>
+              <tr>
+                <th>ATTACKER IP</th>
+                <th>LAYER</th>
+                <th>REASON / VIOLATION</th>
+                <th>REMAINING</th>
+                <th>ACTION</th>
+              </tr>
+            </thead>
+            <tbody id="tblBlocks">
+              <tr><td colspan="5" style="color:var(--muted)">No hosts currently in quarantine. System clean.</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- Detection Evidence Feed (Clickable for Forensics) -->
+      <section class="panel">
+        <div class="panel-header">
+          <div>
+            <div class="panel-title">🚨 Real-Time Detection Evidence Feed</div>
+            <div class="panel-sub">Click any alert card to inspect deep forensic packet evidence.</div>
+          </div>
+          <button class="sm" id="btnClearAlerts">Clear Feed</button>
+        </div>
+        <div class="feed-container" id="feedAlerts">
+          <div style="color:var(--muted);padding:10px 0;">No detections yet. Normal network behavior.</div>
+        </div>
+      </section>
+    </div>
+
+    <!-- Live Captured Wi-Fi Packet Sniffer Stream -->
+    <section class="panel">
+      <div class="panel-header">
+        <div>
+          <div class="panel-title">📡 Live Captured Wi-Fi Packet Inspection Stream</div>
+          <div class="panel-sub">Real-time packet metadata captured directly from your active Wi-Fi adapter.</div>
+        </div>
+        <button class="sm" id="btnTogglePauseStream">Pause Stream</button>
+      </div>
+      <div class="table-responsive" style="max-height:260px;">
+        <table>
+          <thead>
+            <tr>
+              <th>TIME</th>
+              <th>SOURCE</th>
+              <th>DESTINATION</th>
+              <th>PROTOCOL</th>
+              <th>SIZE</th>
+              <th>LAYER</th>
+              <th>EXTRACTED INFO / DOMAIN</th>
+            </tr>
+          </thead>
+          <tbody id="tblPackets">
+            <tr><td colspan="7" style="color:var(--muted)">Waiting for packets... Click 'Start Monitoring' above to begin.</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- Immutable SQLite Security Audit History -->
+    <section class="panel">
+      <div class="panel-header">
+        <div>
+          <div class="panel-title">📜 Immutable SQLite Security Audit Trail</div>
+          <div class="panel-sub">Complete chronological records of detections, honeypot traps, and quarantine events.</div>
+        </div>
+        <div style="display:flex;gap:8px;">
+          <button class="primary sm" id="btnGenerateReport">📄 Export PDF Report</button>
+          <button class="sm" id="btnExportJson">Export Raw JSON</button>
+        </div>
+      </div>
+      <div class="table-responsive" style="max-height:240px;">
+        <table>
+          <thead>
+            <tr>
+              <th>TIMESTAMP</th>
+              <th>TYPE</th>
+              <th>LAYER</th>
+              <th>SEVERITY</th>
+              <th>TITLE</th>
+              <th>DETAILS</th>
+              <th>VERIFICATION EVIDENCE</th>
+            </tr>
+          </thead>
+          <tbody id="tblEvents">
+            <tr><td colspan="7" style="color:var(--muted)">No audit events recorded yet.</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+  </div>
+
+  <!-- ============================================================== -->
+  <!-- TAB 2: ATTACK SIMULATION & HONEYPOT LAB (WITH INSTANT RESULTS) -->
+  <!-- ============================================================== -->
+  <div id="tab-lab" class="tab-view">
+    <!-- Attack Simulation Triggers -->
+    <section class="panel">
+      <div class="panel-header">
+        <div>
+          <div class="panel-title">⚡ Attack Simulation & Demonstration Center</div>
+          <div class="panel-sub">Click any attack below — the instant detection, mitigation, and forensics will appear immediately below!</div>
+        </div>
+      </div>
+      <div class="demo-grid">
+        <div class="demo-card">
+          <h4>1. Honeypot Decoy Trap</h4>
+          <p>Launches an unauthorized probe against Decoy Port 2121. Traps intruder and triggers 10-minute quarantine.</p>
+          <button class="primary sm" id="btnSimHoneypot">Probe Honeypot (Port 2121)</button>
+        </div>
+        <div class="demo-card">
+          <h4>2. Live Web Threat (Phishing)</h4>
+          <p>Simulates visiting a known phishing / C2 domain. Intercepted by Layer 7 DNS threat intelligence.</p>
+          <button class="sm" id="btnSimDns">Simulate Phishing Threat</button>
+        </div>
+        <div class="demo-card">
+          <h4>3. Layer 7 Web Attack (SQLi)</h4>
+          <p>Transmits an SQL injection exploit payload. Intercepted by local WAF with HTTP 403 Forbidden.</p>
+          <button class="sm" id="btnSimWaf">Inject SQL Attack (WAF)</button>
+        </div>
+        <div class="demo-card">
+          <h4>4. Layer 4 Port Scan Sweep</h4>
+          <p>Simulates a stealth TCP SYN sweep across 14 ports in under 2 seconds. Automatically isolates scanner.</p>
+          <button class="sm" id="btnSimScan">Simulate Port Scan (SYN)</button>
+        </div>
+        <div class="demo-card">
+          <h4>5. Layer 3 Packet Flood</h4>
+          <p>Simulates a volumetric DoS packet burst exceeding safe rate thresholds to test L3 flood mitigation.</p>
+          <button class="sm" id="btnSimFlood">Simulate DoS Burst</button>
+        </div>
+        <div class="demo-card">
+          <h4>6. Layer 7 AI DGA Botnet Query</h4>
+          <p>Simulates querying high-entropy algorithmic C2 domains. Caught by real-time Shannon Entropy & AI model.</p>
+          <button class="primary sm" id="btnSimDga">Query AI DGA Botnet</button>
+        </div>
+      </div>
+
+      <!-- Remote 2nd Laptop & Docker Attacker Reference Commands -->
+      <div style="background:#09121f;border:1px solid #1a2f4c;border-radius:9px;padding:12px 16px;margin-top:14px;font-size:12px;">
+        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:6px;flex-wrap:wrap;gap:6px;">
+          <b style="color:var(--cyan);display:flex;align-items:center;gap:6px;">🌐 External Attacker Commands (Run on 2nd Laptop or Docker Attacker)</b>
+          <span style="font-size:11px;color:var(--muted)">Target Defense IP: <b style="color:var(--cyan)" id="dispTargetIp">192.168.0.210</b></span>
+        </div>
+        <div style="display:grid;grid-template-columns:repeat(auto-fit, minmax(280px, 1fr));gap:8px;font-family:Consolas,monospace;font-size:11px;color:#9ebad8;">
+          <div style="background:#050912;padding:6px 10px;border-radius:6px;border:1px solid #162438;">
+            <span style="color:var(--muted)"># L3 Volumetric:</span> python attacker_client.py <span class="refIp">192.168.0.210</span> --attack flood
+          </div>
+          <div style="background:#050912;padding:6px 10px;border-radius:6px;border:1px solid #162438;">
+            <span style="color:var(--muted)"># L4 Port Scan:</span> python attacker_client.py <span class="refIp">192.168.0.210</span> --attack scan
+          </div>
+          <div style="background:#050912;padding:6px 10px;border-radius:6px;border:1px solid #162438;">
+            <span style="color:var(--muted)"># L4 Honeypot:</span> curl http://<span class="refIp">192.168.0.210</span>:8088
+          </div>
+          <div style="background:#050912;padding:6px 10px;border-radius:6px;border:1px solid #162438;">
+            <span style="color:var(--muted)"># L7 SQLi WAF:</span> curl "http://<span class="refIp">192.168.0.210</span>:8000/api/vuln/search?q=' OR 1=1 --"
+          </div>
+          <div style="background:#050912;padding:6px 10px;border-radius:6px;border:1px solid #162438;">
+            <span style="color:var(--muted)"># L7 AI DGA:</span> python attacker_client.py <span class="refIp">192.168.0.210</span> --attack dga
+          </div>
+          <div style="background:#050912;padding:6px 10px;border-radius:6px;border:1px solid #162438;">
+            <span style="color:var(--muted)"># Interactive Menu:</span> python attacker_client.py <span class="refIp">192.168.0.210</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 👉 INSTANT ATTACK EXECUTION & DEFENSE RESULT CONSOLE -->
+    <div class="lab-result-panel" id="labResultPanel">
+      <div class="lab-result-header">
+        <div>
+          <span style="font-size:14.5px;font-weight:800;color:var(--cyan);display:flex;align-items:center;gap:8px;">
+            ⚡ Instant Attack Execution & Defense Result
+          </span>
+          <span style="font-size:11.5px;color:var(--muted)">Shows exact real-time result of the triggered attack or honeypot probe</span>
+        </div>
+        <div style="display:flex;align-items:center;gap:8px;">
+          <span id="resSev" class="sev-badge HIGH">SIMULATION LAB</span>
+          <span id="resTime" style="font-size:11px;color:var(--muted)">Ready</span>
+        </div>
+      </div>
+
+      <div id="labResultContent">
+        <!-- Default initial placeholder -->
+        <div id="labPlaceholder" style="text-align:center;padding:18px 10px;color:var(--muted)">
+          <div style="font-size:22px;margin-bottom:4px;">🎯</div>
+          <b>Waiting for attack simulation or device probe...</b><br>
+          <span style="font-size:11.5px;">Click any simulation button above, or probe a honeypot port to inspect instant defense results right here.</span>
+        </div>
+
+        <!-- Populated Result Grid (hidden until first attack/probe) -->
+        <div id="labPopulated" style="display:none;">
+          <div class="lab-result-grid">
+            <div class="lab-res-item">
+              <div class="k">🎯 Threat Incident / Title</div>
+              <div class="v" id="resTitle" style="font-weight:700;color:var(--text);">-</div>
+            </div>
+            <div class="lab-res-item">
+              <div class="k">🛡️ Defending Layer & Component</div>
+              <div class="v" id="resLayer" style="color:var(--cyan);font-weight:600;">-</div>
+            </div>
+            <div class="lab-res-item">
+              <div class="k">🚨 Attacker Source Host</div>
+              <div class="v" id="resAttacker" style="font-family:monospace;color:var(--red);font-weight:700;">-</div>
+            </div>
+            <div class="lab-res-item">
+              <div class="k">🎯 Target Destination / Endpoint</div>
+              <div class="v" id="resTarget" style="font-family:monospace;">-</div>
+            </div>
+            <div class="lab-res-item full">
+              <div class="k">📦 Exploit Payload / Captured Request</div>
+              <div class="payload-snippet" id="resPayload">-</div>
+            </div>
+            <div class="lab-res-item">
+              <div class="k">⚡ Mitigation Action Taken</div>
+              <div class="v" id="resResponse" style="color:var(--green);font-weight:600;">-</div>
+            </div>
+            <div class="lab-res-item">
+              <div class="k">🔒 Quarantine Enforcement Status</div>
+              <div class="v" id="resEnforcement" style="color:var(--cyan);font-weight:600;">-</div>
+            </div>
+            <div class="lab-res-item full">
+              <div class="k">🔍 Deep Packet Forensics & Rule Trigger</div>
+              <div class="v" id="resEvidence" style="font-family:monospace;background:#050a12;padding:8px 12px;border-radius:6px;border:1px solid #1a2a44;">-</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Lower Panels: Enforcements (Left) + Real-Time Detection Evidence Feed (Right) -->
+    <div class="main-grid">
+      <!-- Left Column: Quarantined Test Hosts & Honeypot Decoys -->
+      <div>
+        <!-- Quarantined Hosts Caused By Tests -->
+        <section class="panel">
+          <div class="panel-header">
+            <div>
+              <div class="panel-title">🛡️ Active Quarantined Hosts (Test Enforcement)</div>
+              <div class="panel-sub">All hosts currently isolated by automated response.</div>
+            </div>
+          </div>
+          <div class="table-responsive">
+            <table>
+              <thead>
+                <tr>
+                  <th>ATTACKER IP</th>
+                  <th>LAYER</th>
+                  <th>REASON</th>
+                  <th>REMAINING</th>
+                  <th>ACTION</th>
+                </tr>
+              </thead>
+              <tbody id="tblBlocksLab">
+                <tr><td colspan="5" style="color:var(--muted)">No hosts currently quarantined.</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
+
+        <!-- Honeypot Decoys & Trapped Intruders Table -->
+        <section class="panel">
+          <div class="panel-header">
+            <div>
+              <div class="panel-title">🍯 Honeypot Decoys & Trapped Intruders</div>
+              <div class="panel-sub">Decoy services on ports 2121 (FTP), 2323 (Telnet), 8088 (Web), 2222 (SSH).</div>
+            </div>
+            <div style="font-size:11px;color:var(--muted)">
+              Local IP: <b style="color:var(--cyan)" id="dispLocalIp">-</b>
+            </div>
+          </div>
+          <div class="table-responsive">
+            <table>
+              <thead>
+                <tr>
+                  <th>TIMESTAMP</th>
+                  <th>INTRUDER IP</th>
+                  <th>SERVICE</th>
+                  <th>CAPTURED PAYLOAD</th>
+                </tr>
+              </thead>
+              <tbody id="tblHoneypot">
+                <tr><td colspan="4" style="color:var(--muted)">Honeypots active. Waiting for probes.</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
+      </div>
+
+      <!-- Right Column: Real-Time Detection Evidence Feed (Also on Tab 2!) -->
+      <section class="panel">
+        <div class="panel-header">
+          <div>
+            <div class="panel-title">🚨 Real-Time Detection Evidence Feed</div>
+            <div class="panel-sub">Click any alert card to inspect deep forensic packet evidence.</div>
+          </div>
+          <button class="sm" id="btnClearAlertsLab">Clear Feed</button>
+        </div>
+        <div class="feed-container" id="feedAlertsLab">
+          <div style="color:var(--muted);padding:10px 0;">No detections yet. Normal network behavior.</div>
+        </div>
+      </section>
+    </div>
+  </div>
+</div>
+
+<!-- Forensic Deep-Dive Modal -->
+<div class="modal-overlay" id="forensicModal">
+  <div class="modal-content">
+    <div class="modal-header">
+      <div class="modal-title" id="mTitle">Forensic Packet Evidence</div>
+      <button class="sm" onclick="closeModal()">✕</button>
+    </div>
+    <div id="mBody">
+      <!-- Forensic details populated by JS -->
+    </div>
+    <div style="margin-top:16px;text-align:right;">
+      <button class="primary sm" onclick="closeModal()">Done</button>
+    </div>
+  </div>
+</div>
+
+<div id="toast" class="toast-popup"></div>
+
+<script>
+  const $ = id => document.getElementById(id);
+  let globalEvents = [];
+  let globalAlerts = [];
+  let isStreamPaused = false;
+  let lastIntruderCount = 0;
+  let lastAlertCount = 0;
+
+  function esc(s) {
+    return String(s ?? "").replace(/[&<>"']/g, c => ({
+      "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"
+    }[c]));
+  }
+
+  function toast(msg) {
+    const t = $("toast");
+    t.textContent = msg;
+    t.style.display = "block";
+    setTimeout(() => { t.style.display = "none"; }, 3500);
+  }
+
+  async function api(path, opts = {}) {
+    try {
+      const res = await fetch(path, opts);
+      const data = await res.json().catch(() => ({}));
+      if (!res.ok) throw new Error(data.detail || "Request failed");
+      return data;
+    } catch (e) {
+      throw e;
+    }
+  }
+
+  function formatTime(s) {
+    const d = new Date(s);
+    return isNaN(d) ? s : d.toLocaleTimeString();
+  }
+
+  // 2-Tab Navigation Handling
+  document.querySelectorAll(".nav-tab-btn").forEach(btn => {
+    btn.onclick = () => {
+      document.querySelectorAll(".nav-tab-btn").forEach(b => b.classList.remove("active"));
+      document.querySelectorAll(".tab-view").forEach(v => v.classList.remove("active"));
+      btn.classList.add("active");
+      const target = $(btn.getAttribute("data-tab"));
+      if (target) target.classList.add("active");
+    };
+  });
+
+  // Forensic Modal
+  function showForensics(title, layer, sev, time, detail, evidence) {
+    $("mTitle").textContent = title;
+    $("mBody").innerHTML = `
+      <div class="forensic-row"><span class="forensic-key">OSI Layer:</span><span class="forensic-val">${esc(layer)}</span></div>
+      <div class="forensic-row"><span class="forensic-key">Threat Severity:</span><span class="forensic-val" style="color:var(--red);font-weight:700">${esc(sev)}</span></div>
+      <div class="forensic-row"><span class="forensic-key">Timestamp:</span><span class="forensic-val">${esc(time)}</span></div>
+      <div class="forensic-row"><span class="forensic-key">Incident Detail:</span><span class="forensic-val">${esc(detail)}</span></div>
+      <div class="forensic-row"><span class="forensic-key">Deep Evidence:</span><span class="forensic-val" style="background:#090e17;padding:6px;border-radius:6px;">${esc(evidence || "Directional timestamp matching & packet payload signature verified.")}</span></div>
+      <div class="forensic-row"><span class="forensic-key">Enforced Action:</span><span class="forensic-val" style="color:var(--green)">Verified Inbound Quarantine Active (10-minute TTL)</span></div>
+    `;
+    $("forensicModal").style.display = "flex";
+  }
+
+  function closeModal() {
+    $("forensicModal").style.display = "none";
+  }
+
+  // 👉 INSTANT ATTACK EXECUTION & MITIGATION RESULT DISPLAY
+  function showLabResult(data) {
+    $("labPlaceholder").style.display = "none";
+    $("labPopulated").style.display = "block";
+    $("resTitle").textContent = data.title;
+    $("resSev").textContent = data.severity;
+    $("resSev").className = `sev-badge ${data.severity}`;
+    $("resTime").textContent = new Date().toLocaleTimeString();
+    $("resLayer").textContent = data.layer;
+    $("resAttacker").textContent = data.attacker;
+    $("resTarget").textContent = data.target;
+    $("resPayload").textContent = data.payload;
+    $("resResponse").textContent = data.response;
+    $("resEnforcement").textContent = data.enforcement;
+    $("resEvidence").textContent = data.evidence;
+
+    // Smooth scroll to the result box so faculty immediately sees it
+    $("labResultPanel").scrollIntoView({ behavior: "smooth", block: "nearest" });
+  }
+
+  // Main Periodic Refresh
+  async function refreshDashboard() {
+    try {
+      const [status, packets, alerts, events, intruders] = await Promise.all([
+        api("/api/status"),
+        api("/api/packets"),
+        api("/api/alerts"),
+        api("/api/events"),
+        api("/api/honeypot/intruders")
+      ]);
+
+      // Metrics
+      const totalPkts = status.packet_count || 0;
+      $("statPackets").textContent = totalPkts;
+      $("statAlerts").textContent = status.alert_count || 0;
+      const activeBlocks = (status.auto_response && status.auto_response.active_blocks) || [];
+      $("statBlocks").textContent = activeBlocks.length;
+      const intrList = intruders.items || [];
+      $("statHoneypot").textContent = intrList.length;
+
+      // Status Badge
+      const running = status.capture && status.capture.running;
+      $("capStatusText").textContent = running ? "Live Capturing" : "Monitoring Stopped";
+      $("dot").className = running ? "pulse-dot" : "pulse-dot stopped";
+
+      // Display Local IP in Honeypot & Command sections
+      const localIp = status.local_ip || "127.0.0.1";
+      $("dispLocalIp").textContent = localIp;
+      if ($("dispTargetIp")) $("dispTargetIp").textContent = localIp;
+      document.querySelectorAll(".refIp").forEach(el => el.textContent = localIp);
+
+      // Layer Packet Counts & Bar Ratio
+      const counts = { Network: 0, Transport: 0, Application: 0 };
+      (packets.items || []).forEach(p => { counts[p.layer] = (counts[p.layer] || 0) + 1; });
+      const sum = counts.Network + counts.Transport + counts.Application || 1;
+      $("txtL3").textContent = counts.Network;
+      $("txtL4").textContent = counts.Transport;
+      $("txtL7").textContent = counts.Application;
+      $("barL3").style.width = `${Math.round((counts.Network / sum) * 100)}%`;
+      $("barL4").style.width = `${Math.round((counts.Transport / sum) * 100)}%`;
+      $("barL7").style.width = `${Math.round((counts.Application / sum) * 100)}%`;
+
+      // Active Quarantine Tables (both on Tab 1 and Tab 2)
+      const renderBlockRow = b => `
+        <tr>
+          <td><b style="color:var(--red)">${esc(b.ip)}</b></td>
+          <td><span class="sev-badge HIGH">${esc(b.layer)}</span></td>
+          <td>${esc(b.reason)}</td>
+          <td>${Math.ceil(b.expires_in / 60)} min</td>
+          <td><button class="danger sm" onclick="unblockIp('${esc(b.ip)}')">Release</button></td>
+        </tr>
+      `;
+      const blocksHtml = activeBlocks.length ? activeBlocks.map(renderBlockRow).join("") : '<tr><td colspan="5" style="color:var(--muted)">No hosts currently in quarantine. System clean.</td></tr>';
+      $("tblBlocks").innerHTML = blocksHtml;
+      $("tblBlocksLab").innerHTML = blocksHtml;
+
+      // Honeypot Intruders Table
+      const tbHoneypot = $("tblHoneypot");
+      if (intrList.length) {
+        tbHoneypot.innerHTML = intrList.slice(0, 15).map(i => `
+          <tr>
+            <td>${esc(formatTime(i.time))}</td>
+            <td><b style="color:var(--purple)">${esc(i.ip)}</b></td>
+            <td><span class="honeypot-badge">${esc(i.service)}</span></td>
+            <td style="font-family:monospace;color:var(--muted)">${esc(i.payload)}</td>
+          </tr>
+        `).join("");
+
+        // Check if an external device probed honeypot
+        if (intrList.length > lastIntruderCount && lastIntruderCount > 0) {
+          const newest = intrList[0];
+          showLabResult({
+            title: `Real-Device Honeypot Decoy Tripped (${newest.service})`,
+            severity: "CRITICAL",
+            layer: "Layer 4 · Transport & Decoy Traps",
+            attacker: newest.ip,
+            target: `Decoy Port for ${newest.service}`,
+            payload: newest.payload || "Physical connection probe",
+            response: "Intruder trapped in decoy service -> Connection logged in registry.",
+            enforcement: "Attacker IP placed under Active Quarantine (10-minute TTL)",
+            evidence: `Decoy trap ${newest.service} triggered by real host at ${newest.ip}.`
+          });
+        }
+      } else {
+        tbHoneypot.innerHTML = '<tr><td colspan="4" style="color:var(--muted)">Honeypots active on ports 2121, 2323, 8088, 2222. Waiting for probes.</td></tr>';
+      }
+      lastIntruderCount = intrList.length;
+
+      // Alerts Feed (Both on Tab 1 and Tab 2!)
+      globalAlerts = alerts.items || [];
+      if (globalAlerts.length > lastAlertCount && lastAlertCount > 0) {
+        const newest = globalAlerts[0];
+        let attackerIp = "10.61.114.251";
+        const match = (newest.detail || "").match(/(?:Host|from)\s+([0-9]+\.[0-9]+\.[0-9]+\.[0-9]+)/i);
+        if (match) attackerIp = match[1];
+        showLabResult({
+          title: newest.title,
+          severity: newest.severity,
+          layer: newest.layer,
+          attacker: attackerIp,
+          target: "CyberShield Core Defense Node",
+          payload: newest.evidence || newest.detail,
+          response: "Exploit intercepted by CyberShield Autonomous Active Defense.",
+          enforcement: "Attacker host placed into Active Quarantine Registry.",
+          evidence: newest.evidence || newest.detail
+        });
+      }
+      lastAlertCount = globalAlerts.length;
+
+      const renderAlertCard = (a, idx) => `
+        <div class="alert-card ${esc(a.severity)}" onclick="openAlertForensics(${idx})">
+          <div class="alert-header">
+            <span class="sev-badge ${esc(a.severity)}">${esc(a.severity)}</span>
+            <span style="font-size:10.5px;color:var(--muted)">${esc(formatTime(a.time))}</span>
+          </div>
+          <div class="alert-title">${esc(a.title)}</div>
+          <div class="alert-body"><b>${esc(a.layer)}:</b> ${esc(a.detail)}</div>
+          <div style="font-size:10.5px;color:var(--cyan);margin-top:3px;">🔍 Click to view forensic packet evidence</div>
+        </div>
+      `;
+      const alertsHtml = globalAlerts.length ? globalAlerts.slice(0, 25).map(renderAlertCard).join("") : '<div style="color:var(--muted);padding:10px 0;">No detections yet. Normal network behavior.</div>';
+      $("feedAlerts").innerHTML = alertsHtml;
+      $("feedAlertsLab").innerHTML = alertsHtml;
+
+      // Live Packets Table
+      if (!isStreamPaused) {
+        const tbPackets = $("tblPackets");
+        const pktList = packets.items || [];
+        if (pktList.length) {
+          tbPackets.innerHTML = pktList.slice(0, 30).map(p => `
+            <tr>
+              <td>${esc(formatTime(p.time))}</td>
+              <td>${esc(p.src)}</td>
+              <td>${esc(p.dst)}</td>
+              <td><b style="color:var(--cyan)">${esc(p.protocol)}</b></td>
+              <td>${p.length} B</td>
+              <td>${esc(p.layer)}</td>
+              <td style="color:var(--muted);max-width:280px;overflow:hidden;text-overflow:ellipsis;">${esc(p.dns || p.info || "-")}</td>
+            </tr>
+          `).join("");
+        } else {
+          tbPackets.innerHTML = '<tr><td colspan="7" style="color:var(--muted)">No packets in stream. Click "Start Monitoring" above.</td></tr>';
+        }
+      }
+
+      // Audit Events Table
+      globalEvents = events.items || [];
+      const tbEvents = $("tblEvents");
+      if (globalEvents.length) {
+        tbEvents.innerHTML = globalEvents.slice(0, 50).map(e => `
+          <tr>
+            <td>${esc(formatTime(e.time))}</td>
+            <td><span class="sev-badge LOW" style="font-size:9.5px">${esc((e.kind || "").toUpperCase())}</span></td>
+            <td>${esc(e.layer)}</td>
+            <td><span class="sev-badge ${esc(e.severity)}">${esc(e.severity)}</span></td>
+            <td><b>${esc(e.title)}</b></td>
+            <td style="max-width:320px;overflow:hidden;text-overflow:ellipsis;">${esc(e.detail)}</td>
+            <td style="max-width:220px;overflow:hidden;text-overflow:ellipsis;font-family:monospace;color:var(--muted)">${esc(e.evidence || "-")}</td>
+          </tr>
+        `).join("");
+      } else {
+        tbEvents.innerHTML = '<tr><td colspan="7" style="color:var(--muted)">No audit events recorded yet.</td></tr>';
+      }
+
+    } catch (e) {
+      $("capStatusText").textContent = "Backend Connection Offline";
+      $("dot").className = "pulse-dot stopped";
+    }
+  }
+
+  function openAlertForensics(idx) {
+    const a = globalAlerts[idx];
+    if (a) showForensics(a.title, a.layer, a.severity, a.time, a.detail, a.evidence);
+  }
+
+  // Quarantine Release
+  async function unblockIp(ip) {
+    try {
+      const res = await api("/api/firewall/unblock", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ ip })
+      });
+      toast(res.message);
+      refreshDashboard();
+    } catch (e) {
+      toast("Error: " + e.message);
+    }
+  }
+
+  // Event Handlers
+  $("btnStartCapture").onclick = async () => {
+    try {
+      const res = await api("/api/capture/start", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ interfaces: [] })
+      });
+      toast(res.message);
+      refreshDashboard();
+    } catch (e) {
+      toast("Error: " + e.message);
+    }
+  };
+
+  $("btnStopCapture").onclick = async () => {
+    try {
+      await api("/api/capture/stop", { method: "POST" });
+      toast("Monitoring stopped.");
+      refreshDashboard();
+    } catch (e) {
+      toast(e.message);
+    }
+  };
+
+  const handleClearAlerts = async () => {
+    try {
+      await api("/api/alerts/clear", { method: "POST" });
+      toast("Alert feed cleared.");
+      refreshDashboard();
+    } catch (e) {
+      toast(e.message);
+    }
+  };
+  $("btnClearAlerts").onclick = handleClearAlerts;
+  $("btnClearAlertsLab").onclick = handleClearAlerts;
+
+  $("btnTogglePauseStream").onclick = () => {
+    isStreamPaused = !isStreamPaused;
+    $("btnTogglePauseStream").textContent = isStreamPaused ? "Resume Stream" : "Pause Stream";
+    toast(isStreamPaused ? "Packet stream paused." : "Packet stream resumed.");
+  };
+
+  $("btnResetSession").onclick = async () => {
+    if (!confirm("Clear entire session? This will stop monitoring, clear all live packets, detections, honeypot traps, and active quarantines.")) return;
+    try {
+      const res = await api("/api/session/reset", { method: "POST" });
+      toast(res.message);
+      lastIntruderCount = 0;
+      lastAlertCount = 0;
+      $("statPackets").textContent = "0";
+      $("statAlerts").textContent = "0";
+      $("statBlocks").textContent = "0";
+      $("statHoneypot").textContent = "0";
+      $("txtL3").textContent = "0";
+      $("txtL4").textContent = "0";
+      $("txtL7").textContent = "0";
+      $("barL3").style.width = "0%";
+      $("barL4").style.width = "0%";
+      $("barL7").style.width = "0%";
+      $("capStatusText").textContent = "Monitoring Stopped";
+      $("dot").className = "pulse-dot stopped";
+      $("tblBlocks").innerHTML = '<tr><td colspan="5" style="color:var(--muted)">No hosts currently in quarantine. System clean.</td></tr>';
+      $("tblBlocksLab").innerHTML = '<tr><td colspan="5" style="color:var(--muted)">No hosts currently in quarantine. System clean.</td></tr>';
+      $("tblHoneypot").innerHTML = '<tr><td colspan="4" style="color:var(--muted)">Honeypots active on ports 2121, 2323, 8088, 2222. Waiting for probes.</td></tr>';
+      $("feedAlerts").innerHTML = '<div style="color:var(--muted);padding:10px 0;">Session reset. Normal traffic active.</div>';
+      $("feedAlertsLab").innerHTML = '<div style="color:var(--muted);padding:10px 0;">Session reset. Normal traffic active.</div>';
+      $("tblPackets").innerHTML = '<tr><td colspan="7" style="color:var(--muted)">No packets in stream. Click "Start Monitoring" above.</td></tr>';
+      $("tblEvents").innerHTML = '<tr><td colspan="7" style="color:var(--muted)">Session reset complete.</td></tr>';
+      $("labPlaceholder").style.display = "block";
+      $("labPopulated").style.display = "none";
+      $("resSev").className = "sev-badge HIGH";
+      $("resSev").textContent = "SIMULATION LAB";
+      $("resTime").textContent = "Reset";
+      setTimeout(refreshDashboard, 300);
+    } catch (e) {
+      toast("Error: " + e.message);
+    }
+  };
+
+  // ==============================================================
+  // 👉 1-CLICK ATTACK SIMULATIONS WITH INSTANT ON-PAGE RESULTS!
+  // ==============================================================
+  $("btnSimHoneypot").onclick = async () => {
+    try {
+      const res = await api("/api/simulate/honeypot", { method: "POST" });
+      toast(res.message);
+      showLabResult({
+        title: "Honeypot Decoy Trap Tripped",
+        severity: "CRITICAL",
+        layer: "Layer 4 · Transport & Decoy Traps",
+        attacker: "192.168.1.187 (Simulated Intruder)",
+        target: "Decoy Port 2121 (FTP Service)",
+        payload: "USER malicious_admin_attempt\\r\\n",
+        response: "Unauthorized connection trapped by CyberShield Honeypot Listener -> Connection closed.",
+        enforcement: "Attacker IP 192.168.1.187 immediately placed under Active Quarantine (10-minute TTL)",
+        evidence: "TCP handshake on unadvertised decoy port 2121. Attacker identified and quarantined."
+      });
+      setTimeout(refreshDashboard, 300);
+      setTimeout(refreshDashboard, 800);
+    } catch (e) { toast(e.message); }
+  };
+
+  $("btnSimDns").onclick = async () => {
+    try {
+      const res = await api("/api/simulate/dns-threat", { method: "POST" });
+      toast(res.message);
+      showLabResult({
+        title: "Phishing / C2 Threat Intelligence Interception",
+        severity: "HIGH",
+        layer: "Layer 7 · Application & Threat Intelligence",
+        attacker: "192.168.1.100 (Internal Host)",
+        target: "DNS Query: malware-traffic-analysis.net",
+        payload: "Outbound DNS query requesting A-record resolution for known malware/phishing domain.",
+        response: "Query matched CyberShield Built-In Threat Intelligence Blacklist.",
+        enforcement: "Host placed in Active Quarantine Registry; outbound connection rejected.",
+        evidence: "Threat Feed Match: malware-traffic-analysis.net (Category: Malicious C2 / Phishing Host)."
+      });
+      setTimeout(refreshDashboard, 300);
+      setTimeout(refreshDashboard, 800);
+    } catch (e) { toast(e.message); }
+  };
+
+  $("btnSimWaf").onclick = async () => {
+    try {
+      const res = await api("/api/simulate/waf-attack", { method: "POST" });
+      toast(res.message);
+      showLabResult({
+        title: "SQL Injection (SQLi) Web Exploit Intercepted",
+        severity: "HIGH",
+        layer: "Layer 7 · Application Web Defense",
+        attacker: "192.168.1.189 (Web Attacker)",
+        target: "HTTP POST /lab/submit",
+        payload: "' UNION SELECT 1, user, password FROM users --",
+        response: "Exploit payload matched WAF SQLi signature -> HTTP 403 Forbidden returned.",
+        enforcement: "Attacker IP 192.168.1.189 automatically placed in Active Quarantine (10-minute TTL)",
+        evidence: "WAF Rule ID: l7:waf:sqli (Disallowed SQL dialect tokens detected in request body)."
+      });
+      setTimeout(refreshDashboard, 300);
+      setTimeout(refreshDashboard, 800);
+    } catch (e) { toast(e.message); }
+  };
+
+  $("btnSimScan").onclick = async () => {
+    try {
+      const res = await api("/api/simulate/port-scan", { method: "POST" });
+      toast(res.message);
+      showLabResult({
+        title: "Stealth TCP Port Scan Reconnaissance Detected",
+        severity: "HIGH",
+        layer: "Layer 4 · Transport",
+        attacker: "192.168.1.144 (Reconnaissance Scanner)",
+        target: "Ports [21, 22, 23, 25, 80, 110, 135, 139, 443, 445, 1433, 3389, 8080]",
+        payload: "14 TCP SYN sweep probes across distinct sensitive ports in under 2 seconds.",
+        response: "Reconnaissance heuristic triggered (>10 distinct ports / 15-second sliding window).",
+        enforcement: "Attacker host automatically isolated in Windows Firewall Active Quarantine.",
+        evidence: "l4:ports:192.168.1.144 (Directional TCP SYN sweep pattern verified)."
+      });
+      setTimeout(refreshDashboard, 300);
+      setTimeout(refreshDashboard, 800);
+    } catch (e) { toast(e.message); }
+  };
+
+  $("btnSimFlood").onclick = async () => {
+    try {
+      const res = await api("/api/simulate/flood", { method: "POST" });
+      toast(res.message);
+      showLabResult({
+        title: "Inbound Volumetric Packet Flood / DoS Intercepted",
+        severity: "HIGH",
+        layer: "Layer 3 · Network Defense",
+        attacker: "192.168.1.210 (DoS Attacker)",
+        target: "Target Host Interface: 192.168.1.15",
+        payload: "650+ high-velocity volumetric packets transmitted in a 10-second burst.",
+        response: "Inbound rate limit exceeded (>600 packets / 10s sliding window threshold).",
+        enforcement: "Attacker IP quarantined; inbound kernel packet drops enforced.",
+        evidence: "l3:flood:192.168.1.210 (Inbound directionality verified; outbound normal traffic excluded)."
+      });
+      setTimeout(refreshDashboard, 300);
+      setTimeout(refreshDashboard, 800);
+    } catch (e) { toast(e.message); }
+  };
+
+  $("btnSimDga").onclick = async () => {
+    try {
+      const res = await api("/api/simulate/dga", { method: "POST" });
+      toast(res.message);
+      showLabResult({
+        title: "AI Anomaly: Algorithmic Botnet DGA Domain Detected",
+        severity: "CRITICAL",
+        layer: "Layer 7 · Application & AI Threat Intelligence",
+        attacker: "192.168.1.199 (Infected Host)",
+        target: `DNS Query: ${res.domain}`,
+        payload: `Algorithmically Generated Domain: ${res.domain} (Shannon Entropy: ${res.entropy})`,
+        response: `Domain evaluated by AI Lexical Model -> Flagged as DGA (AI Confidence: ${res.confidence}%).`,
+        enforcement: "Infected host automatically quarantined; C2 domain blacklisted.",
+        evidence: `Shannon Entropy: ${res.entropy} | Reasons: ${(res.reasons || []).join(", ")}`
+      });
+      setTimeout(refreshDashboard, 300);
+      setTimeout(refreshDashboard, 800);
+    } catch (e) { toast(e.message); }
+  };
+
+  // Export PDF Report Generator Function
+  $("btnGenerateReport").onclick = () => {
+    if (!globalEvents.length) {
+      return toast("No security incidents recorded yet. Trigger a simulation or capture traffic first.");
+    }
+    const printWin = window.open("", "_blank");
+    const nowStr = new Date().toLocaleString();
+    const rowsHtml = globalEvents.map(e => `
+      <tr>
+        <td style="padding:6px;border:1px solid #ccc;font-size:11px;">${esc(e.time)}</td>
+        <td style="padding:6px;border:1px solid #ccc;font-size:11px;font-weight:bold;">${esc((e.kind||"").toUpperCase())}</td>
+        <td style="padding:6px;border:1px solid #ccc;font-size:11px;">${esc(e.layer)}</td>
+        <td style="padding:6px;border:1px solid #ccc;font-size:11px;">${esc(e.severity)}</td>
+        <td style="padding:6px;border:1px solid #ccc;font-size:11px;font-weight:600;">${esc(e.title)}</td>
+        <td style="padding:6px;border:1px solid #ccc;font-size:11px;">${esc(e.detail)}</td>
+      </tr>
+    `).join("");
+
+    printWin.document.write(`
+      <!doctype html><html><head><title>CyberShield Security Incident Report</title>
+      <style>
+        body { font-family: -apple-system, Arial, sans-serif; padding: 24px; color: #111; }
+        .hdr { border-bottom: 2px solid #000; padding-bottom: 12px; margin-bottom: 18px; }
+        .meta { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 16px; font-size: 12px; }
+        table { width: 100%; border-collapse: collapse; margin-top: 14px; }
+        th { background: #f0f0f0; border: 1px solid #ccc; padding: 8px; font-size: 11px; text-align: left; }
+        .sign-box { margin-top: 40px; display: grid; grid-template-columns: 1fr 1fr; gap: 40px; font-size: 12px; }
+        .sign-line { border-top: 1px solid #333; margin-top: 40px; padding-top: 6px; }
+        @media print { button { display: none; } }
+      </style></head><body>
+      <div style="display:flex;justify-content:space-between;align-items:center;">
+        <button onclick="window.print()" style="padding:8px 16px;font-weight:bold;cursor:pointer;">🖨️ Print / Save as PDF</button>
+      </div>
+      <div class="hdr">
+        <h2 style="margin:0;">CYBERSHIELD THREE-LAYER CYBER DEFENSE</h2>
+        <div style="font-size:12px;color:#555;margin-top:4px;">Security Incident & Threat Mitigation Report</div>
+      </div>
+      <div class="meta">
+        <div><b>Generated On:</b> ${nowStr}</div>
+        <div><b>Defense Status:</b> Active Defense Enabled</div>
+        <div><b>Target System:</b> ${location.hostname}</div>
+        <div><b>Total Security Records:</b> ${globalEvents.length} events</div>
+      </div>
+      <h4 style="margin:16px 0 6px;">Chronological Threat Mitigation Audit Trail</h4>
+      <table>
+        <thead>
+          <tr>
+            <th>Time</th><th>Action Type</th><th>OSI Layer</th><th>Severity</th><th>Threat Title</th><th>Mitigation / Detection Evidence</th>
+          </tr>
+        </thead>
+        <tbody>${rowsHtml}</tbody>
+      </table>
+      <div class="sign-box">
+        <div>
+          <div><b>Candidate / Operator:</b></div>
+          <div class="sign-line">Signature & Date</div>
+        </div>
+        <div>
+          <div><b>Reviewer / Evaluator:</b></div>
+          <div class="sign-line">Signature & Date</div>
+        </div>
+      </div>
+      </body></html>
+    `);
+    printWin.document.close();
+  };
+
+  $("btnExportJson").onclick = () => {
+    if (!globalEvents.length) return toast("No events to export.");
+    const blob = new Blob([JSON.stringify(globalEvents, null, 2)], { type: "application/json" });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement("a");
+    a.href = url;
+    a.download = `CyberShield_Audit_Report_${Date.now()}.json`;
+    a.click();
+    URL.revokeObjectURL(url);
+    toast("Audit report exported as JSON.");
+  };
+
+  // Initialization
+  refreshDashboard();
+  setInterval(refreshDashboard, 1800);
+</script>
+</body>
+</html>

@@ -1,0 +1,40 @@
+services:
+  # ==============================================================
+  # NODE 1: CYBERSHIELD DEFENSE SYSTEM (Target Machine)
+  # ==============================================================
+  cybershield:
+    build: .
+    container_name: cybershield-defender
+    restart: unless-stopped
+    cap_add:
+      - NET_ADMIN   # Grants permission to inject kernel-level iptables DROP rules
+    ports:
+      - "8000:8000"     # Web Dashboard & API (TCP)
+      - "8000:8000/udp" # Layer 3 Volumetric Flood Trap (UDP)
+      - "2121:2121"     # Layer 4 FTP Decoy Trap
+      - "2323:2323"     # Layer 4 Telnet Decoy Trap
+      - "8088:8088"     # Layer 4/7 Web Admin Decoy Trap
+      - "2222:2222"     # Layer 4 SSH Decoy Trap
+    networks:
+      cybershield-net:
+        ipv4_address: 172.28.0.10
+
+  # ==============================================================
+  # NODE 2: EXTERNAL ATTACKER NODE (Simulated 2nd Laptop)
+  # ==============================================================
+  attacker:
+    build: .
+    container_name: cybershield-attacker
+    entrypoint: ["tail", "-f", "/dev/null"] # Keeps container active for interactive attacks
+    depends_on:
+      - cybershield
+    networks:
+      cybershield-net:
+        ipv4_address: 172.28.0.50
+
+networks:
+  cybershield-net:
+    driver: bridge
+    ipam:
+      config:
+        - subnet: 172.28.0.0/16
